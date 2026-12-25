@@ -7,7 +7,7 @@ services:
     restart: always
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: admin123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-changeme}
       POSTGRES_DB: fraud_db
     ports:
       - "5432:5432"
@@ -58,10 +58,10 @@ services:
     restart: always
     environment:
       NODE_ENV: development
-      DATABASE_URL: postgresql://admin:admin123@postgres:5432/fraud_db
+      DATABASE_URL: postgresql://admin:${POSTGRES_PASSWORD:-changeme}@postgres:5432/fraud_db
       REDIS_URL: redis://redis:6379
       KAFKA_BROKERS: kafka:9092
-      JWT_SECRET: dev-jwt-secret-key-change-in-production
+      JWT_SECRET: ${JWT_SECRET:-changeme}
       PORT: 4000
     ports:
       - "4000:4000"

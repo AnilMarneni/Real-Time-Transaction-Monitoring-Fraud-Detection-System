@@ -5,7 +5,7 @@
 
 ## 🚀 **The TL;DR**
 
-Real-time fraud detection that stops bad guys in their tracks. Built with modern tech, scales like crazy, and looks damn good doing it.
+Real-time transaction monitoring system: Kafka event streaming, Isolation Forest anomaly scoring, a rules engine, and a live WebSocket dashboard.
 
 ---
 
@@ -14,15 +14,15 @@ Real-time fraud detection that stops bad guys in their tracks. Built with modern
 ### 🧠 **Smart AI, Not Dumb Rules**
 - **Isolation Forest ML** that learns what "normal" looks like
 - **Real-time scoring** - catches fraud as it happens
-- **Self-improving** - gets smarter with every transaction
+- **Anomaly scoring** - Isolation Forest decision scores per transaction
 
 ### ⚡ **Built for Speed**
-- **Sub-200ms response times** - fraud gets blocked before they finish typing
+- **Streaming pipeline** - Kafka consumer scores transactions as they arrive
 - **WebSocket magic** - live updates without refreshing
-- **Kafka-powered** - handles millions of transactions without breaking a sweat
+- **Kafka-powered** - event-driven ingestion decoupled from scoring
 
 ### 🛡️ **Enterprise-Grade Security**
-- **JWT authentication** with military-grade encryption
+- **JWT authentication** with bcrypt password hashing
 - **Role-based access** - right people, right access
 - **Audit trails** - every action logged and traceable
 
@@ -87,7 +87,7 @@ graph TB
 - **Isolation Forest** - Anomaly detection that works
 - **Real-time scoring** - No batch processing BS
 
-### **Infrastructure Gods**
+### **Infrastructure**
 - **Docker** - Containerize everything
 - **Kafka** - Event streaming champion
 - **PostgreSQL** - Data integrity guaranteed
