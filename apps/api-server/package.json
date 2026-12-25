@@ -13,7 +13,8 @@
     "seed": "ts-node seed-data.ts",
     "db:push": "prisma db push",
     "db:migrate": "prisma migrate dev",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate",
+    "type-check": "tsc --noEmit"
   },
   "keywords": [],
   "author": "",
@@ -54,5 +55,8 @@
     "ts-jest": "^29.2.5",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

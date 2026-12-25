@@ -13,6 +13,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy model files
+COPY main.py .
 COPY model.py .
 COPY train_model.py .
 COPY model.joblib .

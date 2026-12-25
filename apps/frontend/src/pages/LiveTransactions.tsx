@@ -8,7 +8,7 @@ export default function LiveTransactions() {
   const [selectedTx, setSelectedTx] = useState<string | null>(null);
 
   const displayTx = transactions.map(tx => ({
-    time: new Date(tx.timestamp || Date.now()).toLocaleTimeString(),
+    time: tx.timestamp ? new Date(tx.timestamp).toLocaleTimeString() : '—',
     id: tx.id,
     custId: 'N/A', 
     amount: tx.amount,
@@ -154,7 +154,7 @@ export default function LiveTransactions() {
                 </div>
                 <div>
                   <span className="text-gray-400 block mb-1">Timestamp</span>
-                  <span className="text-white">{new Date(selectedTxData.timestamp || Date.now()).toLocaleString()}</span>
+                  <span className="text-white">{selectedTxData.timestamp ? new Date(selectedTxData.timestamp).toLocaleString() : '—'}</span>
                 </div>
                 <div>
                   <span className="text-gray-400 block mb-1">Amount</span>

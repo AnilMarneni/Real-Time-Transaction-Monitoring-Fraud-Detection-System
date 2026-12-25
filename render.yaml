@@ -1,0 +1,21 @@
+# Render blueprint — API server as a Docker web service (free tier).
+# Set the sync:false env vars in the Render dashboard; never commit real values.
+services:
+  - type: web
+    name: fraud-detection-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./apps/api-server/Dockerfile
+    dockerContext: ./apps/api-server
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: '6379'
