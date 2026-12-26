@@ -123,7 +123,10 @@ jobs:
           cache: 'pnpm'
 
       - name: Run dependency audit
-        run: pnpm audit --audit-level moderate
+        run: |
+          pnpm audit --audit-level moderate --json > audit.json || true
+          python3 -c "import json;d=json.load(open('audit.json'));adv=d.get('advisories',{});print('::error::AUDIT '+str([(a.get('module_name'),a.get('severity'),a.get('vulnerable_versions')) for a in adv.values()])[:900])"
+          pnpm audit --audit-level moderate
 
   build:
     name: Build Docker Images
